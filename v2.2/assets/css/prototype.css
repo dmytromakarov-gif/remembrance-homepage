@@ -1,0 +1,300 @@
+/* Prototype-only rules. The rest of assets/css is the live site's compiled CSS (Tailwind + site styles), copied as-is. */
+
+/* Canvas animations from the live site are frozen as PNG frames, one per theme. */
+html[data-theme="dark"] .proto-frame-light,
+html[data-theme="light"] .proto-frame-dark { display: none !important; }
+picture.proto-frame-light, picture.proto-frame-dark { display: contents; }
+img.proto-frame { height: auto; max-width: 100%; image-rendering: pixelated; }
+
+/* Live trust pictures redraw at ~75% of the cell width (176–240px); approximate that. */
+#trust img.proto-frame { width: 75%; max-width: 240px; }
+
+/* ===== v2.1 design fixes ============================================== */
+
+/* 1. Section boundaries (dark theme): the dot used to travel along the divider
+      with a teal halo. It is now a static joint at the content's left edge:
+      no loop, no glow. The divider line itself is unchanged. */
+:root[data-palette=contrast][data-theme=dark] .landing-page > section + section::after {
+  animation: none !important;
+  box-shadow: none;
+  opacity: 1;
+  transform: translate(0, 0);
+}
+/* The divider now starts solid at that joint instead of fading in, so dot and line read as one rail. */
+:root[data-palette=contrast][data-theme=dark] .landing-page > section + section::before {
+  background: linear-gradient(90deg, rgb(var(--site-border) / .72), rgb(var(--site-border) / .72) 88%, transparent);
+}
+
+/* 2. "Lessons captured, verified and ranked": three layers became two.
+      The outer bordered frame is gone. The step list keeps its dividers, the panel
+      is a borderless dotted stage, and the lesson card is the only card. */
+.landing-v2 .landing-v2-steps {
+  border-color: transparent;
+  background-color: transparent;
+  border-radius: 0;
+  overflow: visible;
+  gap: 1.5rem;
+}
+.landing-v2 .landing-v2-steps-list,
+.landing-v2 .landing-v2-steps-list { border: 0; border-top: 1px solid rgb(var(--site-content-line)); }
+@media (min-width: 1024px) {
+  .landing-v2 .landing-v2-steps-list { border-right: 0; }
+}
+.landing-v2 .landing-v2-steps-panel { border-radius: 1rem; }
+
+/* 3. Minimum text size is 12px (project floor). The live page used 10, 11 and 11.5px in the
+      hero agent labels, the lesson-flow diagram (agent names, "Sent a lesson" chips, card
+      kickers, status lines, check badges) and the footer (column kickers, Appearance, legal line).
+      Line heights grow to match so nothing clips. */
+.text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .text-\[0\.625rem\] { font-size: 12px; }
+.leading-\[13px\] { line-height: 15px; }
+.leading-\[14px\] { line-height: 16px; }
+.text-\[11px\].leading-4 { line-height: 16px; }
+/* Check badges on the diagram: the 16px circle grows to 18px so the 12px glyph has room. */
+#lesson-flow .size-4.text-\[10px\] { width: 18px; height: 18px; }
+
+/* ===== v2.2: Latest updates covers ===================================== */
+/* The covers used photographic gradients with a white tile and a flat 12px icon. They now
+   match the page's illustrations: the same dotted stage as the How-it-works panel, and
+   icons drawn as 3px dots on a 4px pitch in the same four-step teal ramp as the canvas art. */
+.landing-v2 .proto-cover {
+  background-color: rgb(var(--site-band-bg-end));
+  background-image: radial-gradient(circle at 1px 1px, #12151324 1px, transparent 1.4px),
+                    linear-gradient(180deg, rgb(var(--site-band-bg-start)), rgb(var(--site-band-bg-end)));
+  background-size: 12px 12px, auto;
+  transition: background-color .2s;
+}
+:root[data-theme=dark] .landing-v2 .proto-cover {
+  background-image: radial-gradient(circle at 1px 1px, #e9eeec1f 1px, transparent 1.4px),
+                    linear-gradient(180deg, rgb(var(--site-band-bg-start)), rgb(var(--site-band-bg-end)));
+}
+:root[data-palette=contrast][data-theme=dark] .landing-v2 .proto-cover {
+  background-color: rgb(var(--site-content-bg));
+  background-image: radial-gradient(circle at 1px 1px, #e9eeec1f 1px, #0000 1.4px);
+  background-size: 12px 12px;
+}
+.proto-cover-icon { width: 128px; height: 128px; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.group:hover .proto-cover-icon { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .proto-cover-icon { transition: none; } .group:hover .proto-cover-icon { transform: none; } }
+
+/* Tone ramp sampled from the canvas frames (assets/frames/frame-4-*.png). */
+.proto-px-H { fill: #e4faf5; } .proto-px-m { fill: #88e0d2; } .proto-px-s { fill: #29a998; } .proto-px-D { fill: #0b5f57; }
+:root[data-theme=dark] .proto-px-H { fill: #b8f7ec; }
+:root[data-theme=dark] .proto-px-m { fill: #3fcdb9; }
+:root[data-theme=dark] .proto-px-s { fill: #14786c; }
+:root[data-theme=dark] .proto-px-D { fill: #0d3d37; }
+
+/* v2.2c: covers stand out from the page without going dark.
+   Light: a pale mint stage (was white-on-white, then a too-heavy deep teal); icons use a ramp shifted
+   one step deeper so they read on mint. Dark: a mid teal stage, clearly lifted off the near-black page. */
+.landing-v2 .proto-cover {
+  background-color: #d3eee7;
+  background-image: radial-gradient(circle at 1px 1px, rgb(11 95 87 / .16) 1px, transparent 1.4px),
+                    linear-gradient(180deg, #def3ed, #cbe9e1);
+  background-size: 12px 12px, auto;
+  box-shadow: inset 0 0 0 1px rgb(11 95 87 / .10);
+}
+.proto-cover .proto-px-H { fill: #8fdccd; }
+.proto-cover .proto-px-m { fill: #36b3a1; }
+.proto-cover .proto-px-s { fill: #17867a; }
+.proto-cover .proto-px-D { fill: #0b5f57; }
+
+:root[data-theme=dark] .landing-v2 .proto-cover,
+:root[data-palette=contrast][data-theme=dark] .landing-v2 .proto-cover {
+  background-color: #17403a;
+  background-image: radial-gradient(circle at 1px 1px, rgb(184 247 236 / .14) 1px, transparent 1.4px),
+                    linear-gradient(180deg, #1a4740, #143a34);
+  background-size: 12px 12px, auto;
+  box-shadow: inset 0 0 0 1px rgb(94 234 212 / .14);
+}
+:root[data-theme=dark] .proto-cover .proto-px-H { fill: #b8f7ec; }
+:root[data-theme=dark] .proto-cover .proto-px-m { fill: #3fcdb9; }
+:root[data-theme=dark] .proto-cover .proto-px-s { fill: #14786c; }
+:root[data-theme=dark] .proto-cover .proto-px-D { fill: #0d3d37; }
+
+/* v2.2d: "Measured on real work" and "How we keep lessons safe": heading and closing button centered
+   over their four-column grids (both grids are symmetric, so a centered frame reads as one unit). */
+#benchmarks > h2, #trust > h2 { text-align: center; margin-inline: auto; }
+/* Get started: heading, intro and the Free/Team switch centered; the panel content stays left-aligned for reading. */
+#start > h2, #start > p { text-align: center; margin-inline: auto; }
+#start > div.mt-6 > div { display: flex; flex-direction: column; }
+#start .landing-v2-seg { align-self: center; }
+#benchmarks > div.mt-8, #trust div.mt-8:has(> a[href$="/v2/trust"]) { display: flex; justify-content: center; }
+
+/* v2.2e: footer theme switch (replaces the Appearance menu), in the page's own button language.
+   Track = secondary button (outlined pill, panel fill, strong border). Knob = primary button (action
+   fill + action text colour): teal with a white sun in light, mint with a dark moon in dark.
+   Faint sun and moon marks in the track show where the knob can go. */
+.proto-theme-switch {
+  position: relative; flex: none; box-sizing: border-box;
+  width: 80px; height: 44px; padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--site-border-strong));
+  background: rgb(var(--site-panel-bg));
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.proto-theme-switch:hover { background: rgb(var(--site-chrome-hover-bg)); }
+.proto-theme-track {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; color: rgb(var(--site-text) / .4); pointer-events: none;
+}
+.proto-theme-track svg { width: 14px; height: 14px; }
+.proto-theme-knob {
+  position: relative; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 999px;
+  background: rgb(var(--site-action-bg)); color: rgb(var(--site-action-text));
+  transform: translateX(0);
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .2s, color .2s;
+}
+.proto-theme-knob svg { width: 18px; height: 18px; grid-area: 1 / 1; transition: opacity .2s; }
+.proto-theme-moon { opacity: 0; }
+:root[data-theme=dark] .proto-theme-knob { transform: translateX(36px); }
+:root[data-theme=dark] .proto-theme-sun { opacity: 0; }
+:root[data-theme=dark] .proto-theme-moon { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .proto-theme-switch, .proto-theme-knob, .proto-theme-knob svg { transition: none; }
+}
+
+/* v2.2f: one button height, 44px, everywhere (was 36–54px: header 38, copy 40, agent chips 46,
+   hero / teams / final CTA 54, dialog close 36). Fixed height, vertical padding removed, content centered. */
+.site-primary-action,
+.site-secondary-action,
+.landing-v2-final-cta-light,
+.landing-v2-final-cta-outline,
+.landing-v2-copy-tint,
+.landing-v2-seg-tab,
+.landing-v2-choice,
+.site-menu-button,
+dialog.site-dialog button[aria-label="Close"] {
+  box-sizing: border-box;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  align-items: center;
+}
+/* Square icon buttons stay square. */
+.landing-v2-copy-tint.size-10,
+.site-menu-button.w-10,
+dialog.site-dialog button[aria-label="Close"] { width: 44px !important; }
+/* The hero "Install for free" arrow chip (36px) fits inside the 44px pill. */
+.site-primary-action .landing-v2-arrow-chip { width: 32px; height: 32px; }
+/* Header "Book a demo" / "Sign up" were display:block, so their text sat at the top of the 44px box. */
+header a.site-primary-action:not(.flex), header a.site-secondary-action:not(.flex) { display: inline-flex; justify-content: center; }
+
+/* v2.2g: large size, 56px, for the hero action row (Install for free, See the benchmarks, the
+   install-prompt line) and the closing CTA pair. All other buttons stay at 44px. */
+.proto-btn-lg { height: 56px !important; min-height: 56px !important; }
+.landing-v2-prompt-box.proto-btn-lg { box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; align-items: center; }
+.proto-btn-lg .landing-v2-arrow-chip { width: 40px; height: 40px; }
+
+/* v2.2h: two typefaces only. Space Grotesk for headings (h1–h6, the benchmark numerals and the
+   wordmark); Manrope for everything else, including former Inter body text, Geist and the system
+   monospace labels / install prompt. Loaded from Google Fonts (see <head>). */
+:root {
+  --proto-font-head: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --proto-font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+:where(body, body *:not(svg):not(svg *)) { font-family: var(--proto-font-body) !important; }
+h1, h2, h3, h4, h5, h6,
+h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
+.t6oNia_face,                     /* benchmark numerals (3×, 30%, 50%, 100+h) */
+header a[href="./"] span          /* wordmark */ { font-family: var(--proto-font-head) !important; }
+/* Exception (approved): code stays monospace, using the system mono stack (no extra web font).
+   Applies to <code>/<pre>/<kbd> and the hero install-prompt line. Labels and dates stay Manrope. */
+code, pre, kbd, samp, code *, pre *,
+.landing-v2-prompt-box > p, .landing-v2-prompt-box > p * {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+}
+/* Matching no-JS fallback for the darker CTA band. */
+.landing-v2 .landing-v2-final-cta { background-color: #03534e; }
+/* CTA band "Install for free" (white button): text in brand green. Fixed to the light-theme brand teal
+   #006a64 in both themes because the button stays white (the dark-theme mint would not read on white). */
+.landing-v2 .landing-v2-final-cta-light, .landing-v2 .landing-v2-final-cta-light * { color: #006a64; }
+/* Hero intro paragraph: 500px wide (was max-w-2xl, 672px). */
+p.site-surface-copy.max-w-2xl { max-width: 500px; }
+
+/* v2.2: "Built for teams" subheadings get small dot-matrix icons (tools/pixel_team_icons.py),
+   48px on the page's 4px dot pitch, in a left column beside each title and its text. */
+.proto-team-item { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+.proto-team-item > dt, .proto-team-item > dd { grid-column: 2; }
+.proto-team-icon { grid-column: 1; grid-row: 1 / span 2; width: 48px; height: 48px; }
+.proto-team-icon .proto-px-H { fill: #8fdccd; }
+.proto-team-icon .proto-px-m { fill: #36b3a1; }
+.proto-team-icon .proto-px-s { fill: #17867a; }
+.proto-team-icon .proto-px-D { fill: #0b5f57; }
+:root[data-theme=dark] .proto-team-icon .proto-px-H { fill: #b8f7ec; }
+:root[data-theme=dark] .proto-team-icon .proto-px-m { fill: #3fcdb9; }
+:root[data-theme=dark] .proto-team-icon .proto-px-s { fill: #14786c; }
+:root[data-theme=dark] .proto-team-icon .proto-px-D { fill: #0d3d37; }
+.proto-team-icon .proto-px-X { fill: #0b5f57; }
+:root[data-theme=dark] .proto-team-icon .proto-px-X { fill: #b8f7ec; }
+
+/* v2.2: "Built for teams" illustration (tools/pixel_teams_scene.py): a private team workspace.
+   Replaces the frozen teams-chip frame. Same dot pitch and teal ramp as the page's pixel art. */
+.proto-teams-scene { width: 432px; }
+.proto-ts-F { fill: #e3f7f2; } .proto-ts-H { fill: #8fdccd; } .proto-ts-m { fill: #36b3a1; }
+.proto-ts-s { fill: #17867a; } .proto-ts-D { fill: #0b5f57; }
+:root[data-theme=dark] .proto-ts-F { fill: #133631; }
+:root[data-theme=dark] .proto-ts-H { fill: #b8f7ec; }
+:root[data-theme=dark] .proto-ts-m { fill: #3fcdb9; }
+:root[data-theme=dark] .proto-ts-s { fill: #1f8c7e; }
+:root[data-theme=dark] .proto-ts-D { fill: #8ae6d7; }
+/* people in the teams scene: their own, stronger ramp so they stand out from the pale base */
+.proto-ts-h { fill: #36b3a1; } .proto-ts-p { fill: #17867a; } .proto-ts-q { fill: #0b5f57; } .proto-ts-d { fill: #073f3a; }
+:root[data-theme=dark] .proto-ts-h { fill: #e2fffa; }
+:root[data-theme=dark] .proto-ts-p { fill: #7ff0de; }
+:root[data-theme=dark] .proto-ts-q { fill: #3fcdb9; }
+:root[data-theme=dark] .proto-ts-d { fill: #22a08f; }
+
+/* v2.2 type scale (user-set line heights). Overrides the live Tailwind size/leading classes. */
+/* 18 / 28: hero intro and the CTA band paragraph (both were 18/32). */
+p.site-surface-copy.text-lg, p.landing-v2-final-cta-copy { font-size: 18px !important; line-height: 28px !important; }
+/* 16 / 24: section intros and Built for teams descriptions (were 16/28). */
+main p.text-base.leading-7, main dd.text-base.leading-7 { font-size: 16px !important; line-height: 24px !important; }
+/* 16 / 24: trust checklist, How-it-works step text, Get started list (were 15/24). */
+#trust li.relative.pl-6, .landing-v2-step-text, #start li.pl-9 { font-size: 16px !important; line-height: 24px !important; }
+/* 14 / 18: lesson titles in the diagram (were 13/18). */
+#lesson-flow p.mt-0\.5.font-medium { font-size: 14px !important; line-height: 18px !important; }
+/* 14 / 18: diagram labels, step numbers, pills and update dates (were 12/16). */
+main span.h-\[18px\], main span.text-\[11px\].leading-\[14px\], main span.font-mono.text-xs.leading-4,
+#lesson-flow .landing-v2-steps-card, #lesson-flow p.font-mono, #lesson-flow p.mt-1,
+.landing-v2-step-n, #key-features span.font-mono.text-xs, .landing-v2-steps-pill,
+.landing-v2-step-number, #updates time { font-size: 14px !important; line-height: 18px !important; }
+/* 14 / 20: footer column headings (were 12/20). */
+footer p.site-accent-text.font-mono { font-size: 14px !important; line-height: 20px !important; }
+
+/* Teams banner: full section width, same pixelated teal as the closing CTA band (site.js draws both). */
+#teams .proto-teams-banner { grid-column: 1 / -1; border-radius: 24px; overflow: hidden; }
+.proto-teams-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: 40px; }
+.proto-teams-banner-inner > div { flex: 1 1 360px; max-width: 620px; }
+.landing-v2 h3.proto-teams-banner-title { font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.landing-v2 p.proto-teams-banner-copy { margin-top: 12px; font-size: 18px; line-height: 28px; }
+@media (max-width: 639px) {
+  .proto-teams-banner-inner { padding: 28px 24px; }
+  .landing-v2 h3.proto-teams-banner-title { font-size: 26px; }
+  .proto-teams-banner-inner > a { width: 100%; }
+}
+
+/* Get started: "1 · Pick your agent" label sits 16px above the agent chips (was 12px). */
+#start legend.mb-3 { margin-bottom: 16px !important; }
+/* Get started step 2: 16px between "2 · Copy this prompt", the prompt box and step 3 (was 12px). */
+#start div.grid.gap-3:has(> .landing-v2-prompt-box) { gap: 16px !important; }
+/* Get started: 28px between step 1 (chips) and step 2; 28px from the prompt box to step 3. */
+#start div.grid.gap-7:has(> fieldset, > div > .landing-v2-prompt-box) { gap: 28px !important; }
+#start .landing-v2-prompt-box + p { margin-top: 12px; }   /* 16px grid gap + 12px = 28px */
+
+/* Get started steps 1–3: number in a green outlined circle instead of "1 ·". */
+#start .proto-step-label { display: flex; align-items: flex-start; gap: 10px; }
+#start .proto-step-num {
+  flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 9999px;
+  border: 1.5px solid rgb(var(--site-accent)); color: rgb(var(--site-accent));
+  font-size: 13px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+/* Steps 1 and 2: 16px from the step label to what's under it (chips, prompt box). Step 3 has nothing under it. */
+#start legend.proto-step-label { margin-bottom: 16px !important; }
+#start span.proto-step-label { margin-bottom: 0; }   /* the 16px grid gap */
+/* How it works: "Sharing what a team learns…" and "How Remembrance works" headings, intros and button centred. */
+#why > h2, #agent-stations > h2, #agent-stations > h2 + p { text-align: center; margin-inline: auto; }
+#why > div > div.mt-8 { display: flex; justify-content: center; }
